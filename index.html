@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piggy Bank – Shared Savings Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<section id="auth" class="card narrow hide">
+  <h1>🐷 Piggy Bank</h1><div class="sub" style="margin-bottom:12px">Save together. For two people.</div>
+  <div class="tabs"><button data-tab="login" class="on">Log in</button><button data-tab="signup">Sign up</button><button data-tab="forgot">Forgot password</button></div>
+  <form id="fLogin"><div class="full"><label>Email</label><input id="lEmail" type="email" required autocomplete="username"></div>
+    <div class="full"><label>Password</label><input id="lPw" type="password" required autocomplete="current-password"></div>
+    <div class="full"><button>Log in</button></div></form>
+  <form id="fSignup" class="hide"><div class="full"><label>Your name</label><input id="sName" required></div>
+    <div class="full"><label>Email</label><input id="sEmail" type="email" required autocomplete="username"></div>
+    <div class="full"><label>Password (min 6 characters)</label><input id="sPw" type="password" minlength="6" required autocomplete="new-password"></div>
+    <div class="full"><label>Security question (for password reset)</label>
+      <select id="sQ"><option>What was your first pet’s name?</option><option>What city were you born in?</option><option>What was your first school?</option><option>What is your mother’s maiden name?</option></select></div>
+    <div class="full"><label>Answer</label><input id="sA" required></div>
+    <div class="full"><button>Create account</button></div>
+    <div class="full sub">This piggy bank is shared by exactly two accounts: you and your partner.</div></form>
+  <form id="fForgot" class="hide"><div class="full"><label>Account email</label><input id="fEmail" type="email" required></div>
+    <div class="full hide" id="fStep2"><div class="sub" id="fQ" style="margin-bottom:6px"></div><label>Your answer</label><input id="fA"><label style="margin-top:8px">New password</label><input id="fPw" type="password" minlength="6" autocomplete="new-password"></div>
+    <div class="full"><button id="fBtn">Find my account</button></div></form>
+  <div class="msg" id="aMsg" role="status"></div>
+</section>
+
+<div id="app" class="hide">
+<header>
+  <div><h1>🐷 Piggy Bank</h1><div class="sub" id="who"></div></div>
+  <div><button class="ghost" id="bell" aria-label="Notifications">🔔<span id="bc" class="hide">0</span></button> <button class="ghost" id="out">Log out</button></div>
+  <div id="notes" class="card hide"></div>
+</header>
+
+<section class="lay"><div class="col">
+  <div class="card tot"><div class="lbl">Our progress toward our goals</div><div class="big" id="allPct">0%</div><div class="bar"><i id="allBar" style="width:0"></i></div>
+    <div class="sub" style="color:#ffe9dc">Combined savings are shown as a percentage only.</div></div>
+  <div class="card"><div class="lbl">Your own savings</div><div class="big" id="myNet">₱0.00</div><div class="sub" id="myDW"></div>
+    <div class="sub" style="margin-top:6px">Your partner’s contributions are private. You will be notified when they save.</div></div>
+  <div class="card"><h2>Savings goals</h2><div id="goals"></div>
+    <form id="fGoal"><div class="full"><label>Purpose</label><input id="gName" required placeholder="e.g. Future house"></div>
+      <div><label>Target amount (₱)</label><input id="gAmt" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 100,000"></div>
+      <div><label>Target date</label><input id="gDate" type="date" required></div>
+      <div><label>Partner 1 name</label><input id="gP1" required placeholder="e.g. Ana"></div>
+      <div><label>Partner 2 name</label><input id="gP2" required placeholder="e.g. Ben"></div>
+      <div class="full"><label>Photo (optional)</label><input id="gPh" type="file" accept="image/*"></div>
+      <div class="full"><button>+ Add goal</button></div></form>
+    <div class="msg" id="gMsg" role="status"></div>
+    <div class="sub" style="margin-top:6px">The target amount is hidden after saving, so progress shows only as a percentage.</div></div>
+  </div><div class="col"><div class="card"><h2>Record a deposit or withdrawal</h2>
+    <form id="fTx"><div class="full"><label>Goal</label><select id="xGoal"></select></div><div class="full"><label>Who is contributing?</label><select id="xWho"></select></div>
+      <div><label>Amount (₱)</label><input id="xAmt" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 10,000"></div>
+      <div><label>Date</label><input id="xDate" type="date" required></div>
+      <div class="full"><label>Note (optional)</label><input id="xNote"></div>
+      <button type="button" id="bDep">Deposit</button><button type="button" id="bWd" class="wd">Withdraw</button></form>
+    <div class="msg" id="xMsg" role="status"></div></div>
+  <div class="card"><div class="sub" id="calGoal" style="margin-bottom:6px"></div><div class="row"><button class="ghost" id="prev" aria-label="Previous month">‹</button><h2 id="mTitle" style="margin:0"></h2><button class="ghost" id="next" aria-label="Next month">›</button></div>
+    <div class="cal" id="dows"></div><div class="cal" id="cal"></div>
+    <div class="lg"><span><i style="background:var(--gbg);border-color:var(--grn)"></i>Both saved</span><span><i style="background:var(--ybg);border-color:var(--ybd)"></i>Only one saved</span><span><i style="background:var(--rbg);border-color:var(--red)"></i>Nobody saved</span></div><div class="sub" style="margin-top:4px">Red shows on past days only. Small green number = your deposit.</div><div class="sub" id="stats" style="margin-top:8px"></div></div>
+  <div class="card"><h2 id="dTitle"></h2><div class="sub" id="dStatus" style="margin-bottom:6px"></div><div id="list"></div></div></div>
+</section>
+</div>
+</div>
+<input id="phIn" type="file" accept="image/*" class="hide">
+<div id="toast" class="hide" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
